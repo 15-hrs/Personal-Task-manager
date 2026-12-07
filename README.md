@@ -1,139 +1,65 @@
-# Personal Task Manager
+# IVM Personal Task Manager
 
-A Laravel mini project for managing personal tasks. The system allows users to create, view, edit, delete, and track tasks with due dates and completion status.
-
-## Project Information
-
-* **Project Code:** WST21-PM-2026-SF
-* **Student Name:** Maramara, Ivan L.
-* **Course & Year:** BSIT 2nd Year, Section 7
-* **Database:** MySQL/MariaDB
-
-## Project Outputs
-![image alt](https://github.com/15-hrs/Personal-Task-manager/blob/77e3079d3ad434f49cc0526790689581d8e0e9bc/Output_Home.png)
-![image alt](https://github.com/15-hrs/Personal-Task-manager/blob/77e3079d3ad434f49cc0526790689581d8e0e9bc/Output_Task.png)
-
-
+IVM.tools is a Laravel web app for organizing tasks and personal finances. Sign in to manage your own tasks, schedules, categories, budgets, and reminders.
 
 ## Features
 
-* Add tasks
-* View tasks
-* Edit tasks
-* Delete tasks
-* Update task status
+### Tasks
 
-  * Pending
-  * Completed
-* Set due dates
-* Calendar view for tasks with due dates
-* Separate Pending and Completed task sections
-* Responsive dashboard
-* Responsive navigation menu
+- Create, edit, complete, and remove tasks.
+- Set due dates, priorities, and statuses: pending, in progress, and completed.
+- Organize tasks with categories, tags, and subtasks.
+- Search and filter tasks by status, priority, category, tag, or date.
+- Set daily, weekly, monthly, or yearly recurrence.
+- Add reminders and view overdue, today's, and upcoming tasks.
+- View tasks on the dashboard and calendar.
 
-## Technologies
+### Finance
 
-* **Laravel:** 12
-* **PHP:** 8.2+
-* **Blade Templates**
-* **Eloquent ORM**
-* **MySQL/MariaDB**
-* **HTML5**
-* **CSS3**
-* **PHPUnit**
+- Record income and expenses with dates, descriptions, and categories.
+- Choose common finance categories or add a new one.
+- View monthly income, expenses, balance, and transaction totals.
+- Review daily spending and spending by category, including a pie chart.
+- Set monthly category budgets and track remaining amounts.
 
-## Project Structure
+### Account and exports
 
-```text
-Personal Task Manager
-│
-├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   │       └── TaskController.php
-│   └── Models/
-│       └── Task.php
-│
-├── database/
-│   └── migrations/
-│
-├── resources/
-│   └── views/
-│
-├── public/
-│   └── css/
-│
-├── routes/
-│   └── web.php
-│
-└── tests/
-```
+- Register and sign in to a personal account.
+- Manage profile details, light or dark theme, and reminder preferences.
+- Receive in-app notifications for reminders.
+- Export tasks as PDF, Excel (`.xlsx`), or CSV.
+- See a responsive layout and an IVM intro animation that plays once per browser session. The intro respects reduced-motion settings.
 
-## Database Structure
+## Technology
 
-The `tasks` table contains the following fields:
+- Laravel 12
+- PHP 8.2+
+- MySQL or MariaDB
+- Blade, HTML, CSS, and JavaScript
+- Eloquent ORM
+- PHPUnit
+- Dompdf for PDF exports
 
-| Field         | Description                             |
-| ------------- | --------------------------------------- |
-| `id`          | Unique task ID                          |
-| `task_name`   | Name or title of the task               |
-| `description` | Task details                            |
-| `status`      | Current task status                     |
-| `due_date`    | Task deadline                           |
-| `created_at`  | Date and time the task was created      |
-| `updated_at`  | Date and time the task was last updated |
+## Requirements
 
-## Local Setup
+- PHP 8.2 or newer
+- Composer
+- MySQL or MariaDB
+- Git
 
-### 1. Clone the Repository
+## Setup on Windows
 
-```bash
-git clone <repository-url>
-```
+Clone the repository and install PHP dependencies:
 
-Navigate to the project folder:
-
-```bash
-cd <project-folder>
-```
-
-### 2. Install Dependencies
-
-Install the PHP dependencies:
-
-```bash
+```powershell
+git clone https://github.com/15-hrs/Personal-Task-manager.git
+Set-Location Personal-Task-manager
 composer install
-```
-
-### 3. Configure the Environment
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-For Windows, you can also manually copy `.env.example` and rename the copy to `.env`.
-
-### 4. Generate the Application Key
-
-```bash
+Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-### 5. Create the Database
-
-Create a database named:
-
-```text
-task_manager
-```
-
-You can create the database using **phpMyAdmin** or MySQL/MariaDB.
-
-### 6. Configure the Database
-
-Update your `.env` file with your MySQL/MariaDB credentials:
+Create a MySQL or MariaDB database named `task_manager`. Update the database settings in `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -144,119 +70,76 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Change `DB_USERNAME` and `DB_PASSWORD` if your local database uses different credentials.
+Run migrations and load the demo account and sample data:
 
-### 7. Run the Migrations
-
-```bash
-php artisan migrate
+```powershell
+php artisan migrate --seed
 ```
 
-### 8. Start the Laravel Development Server
+Start the development server:
 
-```bash
+```powershell
 php artisan serve
 ```
 
-Laravel will display the local URL in the terminal, usually:
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Sign in with the demo account:
 
 ```text
-http://127.0.0.1:8000
+Email:    demo@taskline.test
+Password: password
 ```
 
-Open the URL in your browser.
+For scheduled reminders during development, run this command in a second terminal:
 
-## Testing
-
-Run the feature tests using:
-
-```bash
-php artisan test --filter=TaskManagerTest --compact
+```powershell
+php artisan schedule:work
 ```
 
-The test covers the following functionality:
+## Tests
 
-* Home page
-* Task Manager page
-* New Task page
-* Calendar page
-* Adding tasks
-* Editing tasks
-* Updating task status
-* Deleting tasks
+Run the test suite with:
 
-## Main Laravel Components
+```powershell
+php artisan test
+```
 
-### Routes
+## Database overview
 
-The application routes are located in:
+| Table | Purpose |
+| --- | --- |
+| `users` | User accounts, theme, and reminder preferences |
+| `tasks` | Task details, status, due date, priority, recurrence, and reminder timestamps |
+| `categories` and `tags` | Task organization |
+| `subtasks` | Steps belonging to a task |
+| `reminders` and `notifications` | Scheduled reminders and in-app notices |
+| `finance_transactions` | Income and expense records |
+| `finance_budgets` | Monthly spending limits by category |
+
+Task, category, tag, reminder, notification, and finance data belong to their user account.
+
+## Project structure
 
 ```text
-routes/web.php
+app/
+  Http/Controllers/   Request handling
+  Models/             Eloquent models
+  Services/           Application services
+database/
+  migrations/         Database schema
+  seeders/            Demo account and sample data
+public/
+  css/                Application styles
+  js/                 Application and intro scripts
+resources/views/      Blade templates
+routes/
+  web.php             Web routes
+  console.php         Scheduled tasks
+tests/
+  Feature/            Feature tests
 ```
 
-### Controller
+## Project information
 
-Task-related logic is handled by:
-
-```text
-app/Http/Controllers/TaskController.php
-```
-
-### Model
-
-The Task model is located at:
-
-```text
-app/Models/Task.php
-```
-
-It uses Laravel's Eloquent ORM to interact with the database.
-
-### Migrations
-
-Database table definitions are stored in:
-
-```text
-database/migrations/
-```
-
-### Blade Views
-
-The application's user interface is stored in:
-
-```text
-resources/views/
-```
-
-### Stylesheets
-
-CSS files are located in:
-
-```text
-resources/css/
-public/css/
-```
-
-## Task Status
-
-Each task can have one of two statuses:
-
-```text
-Pending
-Completed
-```
-
-Tasks can be updated from Pending to Completed and can also be edited when necessary.
-
-## Calendar
-
-The calendar view displays tasks that have a specified due date. This allows users to easily see upcoming deadlines and organize their tasks.
-
-## Author
-
-**Maramara, Ivan L.**
-
-BSIT 2nd Year, Section 7
-
-**Project Code:** WST21-PM-2026-SF
+- **Project code:** WST21-PM-2026-SF
+- **Student:** Maramara, Ivan L.
+- **Program:** BSIT 2nd Year, Section 7
