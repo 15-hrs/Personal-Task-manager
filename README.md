@@ -34,11 +34,11 @@ IVM.tools is a Laravel web app for organizing tasks and personal finances. Sign 
 
 ### Dashboard
 
-![Dashboard displaying Ivan's task overview](screenshots/dashboard.png)
+![Dashboard displaying Ivan's task overview](./screenshots/dashboard.png)
 
 ### Task manager
 
-![Task manager displaying the task list and filters](screenshots/tasks.png)
+![Task manager displaying the task list and filters](./screenshots/tasks.png)
 
 ## Technology
 
