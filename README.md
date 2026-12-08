@@ -30,6 +30,16 @@ IVM.tools is a Laravel web app for organizing tasks and personal finances. Sign 
 - Export tasks as PDF, Excel (`.xlsx`), or CSV.
 - See a responsive layout and an IVM intro animation that plays once per browser session. The intro respects reduced-motion settings.
 
+## Screenshots
+
+### Dashboard
+
+![Dashboard displaying Ivan's task overview](screenshots/dashboard.png)
+
+### Task manager
+
+![Task manager displaying the task list and filters](screenshots/tasks.png)
+
 ## Technology
 
 - Laravel 12
